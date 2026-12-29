@@ -1,300 +1,554 @@
-# Healthcare Financial and Service Analysis
+<div align="center">
 
-A Power BI project analysing healthcare billing, treatment costs, insurance coverage, and service-level financial patterns.
+# Healthcare Financial & Service Analytics
 
-## Project Overview
+### Healthcare Business Intelligence | Financial Analytics | Service Performance
 
-This project presents an interactive dashboard for exploring healthcare financial performance across departments, diagnoses, procedures, service types, and locations.
+An interactive Power BI analytics solution designed to
+evaluate healthcare billing, treatment expenditure,
+insurance coverage, and service-level financial patterns.
 
-The report combines visit-level financial data with supporting lookup tables to examine billing patterns and patient out-of-pocket amounts.
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![Healthcare Analytics](https://img.shields.io/badge/Healthcare_Analytics-00897B?style=for-the-badge)
+![DAX](https://img.shields.io/badge/DAX-14213D?style=for-the-badge)
+![Financial Analytics](https://img.shields.io/badge/Financial_Analytics-1565C0?style=for-the-badge)
 
-The Power BI template contains two report pages. The screenshot below documents the visible financial overview dashboard.
+[Dashboard](#dashboard-preview) •
+[Financial Overview](#financial-performance-overview) •
+[DAX Measures](#dax-measure-library) •
+[Download Project](#download-project)
+
+</div>
+
+---
+
+## Executive Summary
+
+This project transforms healthcare visit-level data
+into a centralized business intelligence reporting
+solution using Microsoft Power BI.
+
+The analytical framework examines treatment costs,
+medication expenses, insurance coverage, room charges,
+calculated billing amounts, and patient out-of-pocket exposure.
+
+The objective is to support descriptive financial reporting
+and identify opportunities for further operational analysis
+across healthcare departments, procedures, and service types.
+
+---
+
+## Financial Performance Overview
+
+<div align="center">
+
+| Total Billing | Treatment Cost | Insurance Coverage |
+|:-------------:|:--------------:|:------------------:|
+| **$3.4M** | **$2.6M** | **$2.2M** |
+
+| Medication Cost | Out-of-Pocket Amount | Room Charges |
+|:---------------:|:--------------------:|:------------:|
+| **$546.0K** | **$1.1M** | **$179.6K** |
+
+</div>
+
+> All figures are rounded values displayed in the
+> published dashboard. Billing represents calculated charges,
+> not necessarily collected revenue or profit.
+
+---
 
 ## Dashboard Preview
 
-![Healthcare Analysis Dashboard](screenshort%201.jpeg)
+<div align="center">
+
+<img src="./screenshort%201.jpeg" alt="Healthcare Financial and Service Analytics Dashboard" width="100%">
+
+*Healthcare Financial Intelligence Dashboard developed using Power BI.*
+
+</div>
+
+### Analytical Coverage
+
+- Treatment and medication cost analysis
+- Insurance coverage monitoring
+- Patient out-of-pocket financial exposure
+- Department-wise billing contribution
+- Procedure-associated billing analysis
+- Diagnosis and service-type composition
+- Geographic billing visualization
+- Interactive department, procedure, diagnosis and date filters
+
+---
 
 ## Business Objectives
 
-- Monitor treatment, medication, and room charges.
-- Compare total billing with insurance coverage.
-- Examine calculated patient out-of-pocket amounts.
-- Compare billing contributions across departments and procedures.
-- Explore service-type billing composition within diagnoses.
-- Support financial reporting and further operational analysis.
+- Monitor healthcare billing and associated financial amounts.
+- Evaluate treatment, medication, and room charges.
+- Compare billing contributions across departments.
+- Examine insurance coverage and out-of-pocket exposure.
+- Explore service-type billing patterns across diagnoses.
+- Support healthcare financial reporting.
+- Identify areas requiring further operational investigation.
 
-## Tools and Technologies
+---
 
-| Tool | Application |
-|---|---|
-| Power BI Desktop | Data modelling and interactive reporting |
-| Power Query | CSV import, data type conversion, and date table creation |
-| DAX | Financial measures and calculated columns |
-| CSV Files | Source data for visits and supporting tables |
+## Data Model Architecture
 
-## Data Model
+The documented model combines a central visit-level
+fact table with supporting dimension tables.
 
-| Table | Description |
-|---|---|
-| `Fact_visits` | Visit records, costs, coverage, service details, and admission dates |
-| `patients Table` | Patient demographics and city identifiers |
-| `providers Table` | Healthcare provider details |
-| `department Table` | Department identifiers and names |
-| `diagnose Table` | Diagnosis identifiers and descriptions |
-| `procedures Table` | Procedure identifiers and names |
-| `insurance Table` | Insurance provider details |
-| `cities Table` | City and state information |
-| `Date Table` | Calendar attributes derived from visit dates |
+| Table | Business Purpose |
+|:------|:-----------------|
+| Fact_visits | Visit-level financial and service information |
+| patients Table | Patient demographics |
+| providers Table | Healthcare provider information |
+| department Table | Department classification |
+| diagnose Table | Diagnosis information |
+| procedures Table | Procedure information |
+| insurance Table | Insurance provider details |
+| cities Table | Geographic information |
+| Date Table | Calendar-based analysis |
 
-The visit table includes patient and provider identifiers, department, diagnosis, procedure, insurance, service type, costs, payment status, satisfaction score, and admission/discharge dates.
+### Conceptual Data Model
 
-The source dataset's provenance and reporting period are not documented in the repository.
+```mermaid
+flowchart TD
+    A[Patients] --> F[Fact Visits]
+    B[Providers] --> F
+    C[Departments] --> F
+    D[Diagnoses] --> F
+    E[Procedures] --> F
+    G[Insurance] --> F
+    H[Date Table] --> F
+    I[Cities] --> A
+    F --> J[Financial Measures]
+    J --> K[Healthcare Dashboard]
+```
 
-## Financial Overview
+> This diagram presents the conceptual data model.
+> Actual relationship cardinality and filter directions
+> require verification in Power BI.
 
-| Metric | Displayed Total |
-|---|---:|
-| Medication Cost | $546.0K |
-| Treatment Cost | $2.6M |
-| Insurance Coverage | $2.2M |
-| Out-of-Pocket Amount | $1.1M |
-| Room Charge | $179.6K |
-| Billing Amount | $3.4M |
+---
 
-> Values are rounded figures from the dashboard screenshot. They have not been independently recalculated from the source CSV files.
+## Financial KPI Definitions
 
-### Metric Definitions
+| KPI | Calculation |
+|:----|:------------|
+| Treatment Cost | Sum of treatment cost values |
+| Medication Cost | Sum of medication cost values |
+| Room Charge | Length of Stay × Daily Room Rate |
+| Billing Amount | Treatment Cost + Medication Cost + Room Charge |
+| Insurance Coverage | Sum of recorded coverage amounts |
+| Out-of-Pocket Amount | Billing Amount - Insurance Coverage |
 
-- **Billing Amount:** Medication cost + treatment cost + room charge.
-- **Room Charge:** Length of stay × daily room rate.
-- **Out-of-Pocket Amount:** Billing amount − insurance coverage.
+---
 
-Billing amount represents a calculated charge. It does not establish collected revenue or profit.
+## Average Financial Metrics
 
-## Key Findings
+| Metric | Displayed Average |
+|:-------|------------------:|
+| Billing Amount | $671 |
+| Treatment Cost | $526 |
+| Insurance Coverage | $456 |
+| Out-of-Pocket Amount | $226 |
+| Room Charge | $146 |
+| Medication Cost | $109 |
 
-### 1. Billing by Department
+The displayed averages may be calculated using
+different nonblank record counts.
 
-| Department | Displayed Billing Amount |
-|---|---:|
-| Cardiology | $0.85M |
-| Orthopedics | $0.81M |
-| General Surgery | $0.78M |
-| Neurology | $0.48M |
-| Pediatrics | $0.43M |
+Consequently, the averages should not be added
+or subtracted without validating their denominators.
 
-Cardiology has the highest displayed billing total, followed by Orthopedics and General Surgery.
+---
 
-These differences may reflect visit volume, service mix, or charge levels. They do not independently establish department profitability or efficiency.
+## DAX Measure Library
 
-### 2. Billing by Procedure
+The following examples use the documented
+Power BI table and field names.
 
-| Procedure | Displayed Billing Amount | Billing Share |
-|---|---:|---:|
+### Total Treatment Cost
+
+```dax
+Total Treatment Cost =
+SUM(
+    Fact_visits[Treatment Cost]
+)
+```
+
+### Total Medication Cost
+
+```dax
+Total Medication Cost =
+SUM(
+    Fact_visits[Medication Cost]
+)
+```
+
+### Total Room Charge
+
+```dax
+Total Room Charge =
+SUM(
+    Fact_visits[Room Charge]
+)
+```
+
+### Total Insurance Coverage
+
+```dax
+Total Insurance Coverage =
+SUM(
+    Fact_visits[Insurance Coverage]
+)
+```
+
+### Total Billing Amount
+
+```dax
+Total Billing Amount =
+[Total Treatment Cost] +
+[Total Medication Cost] +
+[Total Room Charge]
+```
+
+### Total Out-of-Pocket Amount
+
+```dax
+Total Out-of-Pocket Amount =
+[Total Billing Amount] -
+[Total Insurance Coverage]
+```
+
+### Average Billing Amount
+
+```dax
+Average Billing Amount =
+AVERAGE(
+    Fact_visits[Billing Amount]
+)
+```
+
+### Insurance Coverage Ratio
+
+```dax
+Insurance Coverage Ratio =
+DIVIDE(
+    [Total Insurance Coverage],
+    [Total Billing Amount],
+    BLANK()
+)
+```
+
+Format the coverage ratio as a percentage.
+
+This proposed metric requires validation
+of coverage and billing definitions.
+
+---
+
+## Calculated Columns
+
+### Length of Stay — Proposed Validation
+
+```dax
+Validated Length of Stay =
+VAR AdmissionDate =
+    Fact_visits[Admitted Date]
+
+VAR DischargeDate =
+    Fact_visits[Discharge Date]
+
+RETURN
+    IF(
+        ISBLANK(AdmissionDate) ||
+        ISBLANK(DischargeDate) ||
+        DischargeDate < AdmissionDate,
+        BLANK(),
+        DATEDIFF(
+            AdmissionDate,
+            DischargeDate,
+            DAY
+        )
+    )
+```
+
+Same-day stays return zero days under this calculation.
+The actual billing policy for same-day stays
+should be confirmed separately.
+
+### Validated Room Charge
+
+```dax
+Validated Room Charge =
+IF(
+    ISBLANK(Fact_visits[Validated Length of Stay]) ||
+    ISBLANK(Fact_visits[Room Charges(daily rate)]),
+    BLANK(),
+    Fact_visits[Validated Length of Stay] *
+    Fact_visits[Room Charges(daily rate)]
+)
+```
+
+> The validated columns are proposed improvements.
+> They have not been implemented in the original template.
+
+---
+
+## Billing Contribution Measures
+
+### Department Billing Share
+
+```dax
+Department Billing Share =
+DIVIDE(
+    [Total Billing Amount],
+    CALCULATE(
+        [Total Billing Amount],
+        REMOVEFILTERS(
+            'department Table'[Department]
+        )
+    ),
+    BLANK()
+)
+```
+
+### Procedure Billing Share
+
+```dax
+Procedure Billing Share =
+DIVIDE(
+    [Total Billing Amount],
+    CALCULATE(
+        [Total Billing Amount],
+        REMOVEFILTERS(
+            'procedures Table'[Procedure]
+        )
+    ),
+    BLANK()
+)
+```
+
+These measures remove the corresponding category
+filter while retaining other applicable filters.
+
+---
+
+## Key Business Insights
+
+### 01 — Department-wise Billing Performance
+
+| Department | Billing Amount | Displayed Share |
+|:-----------|---------------:|----------------:|
+| Cardiology | $850K | 25% |
+| Orthopedics | $810K | 24% |
+| General Surgery | $780K | 23% |
+| Neurology | $480K | 14% |
+| Pediatrics | $430K | 13% |
+
+Cardiology generates the highest displayed
+billing contribution.
+
+**Business Implication:** Examine visit volume,
+service mix, and charge levels before evaluating
+department-level financial performance.
+
+Higher billing does not necessarily indicate
+higher profitability or operational efficiency.
+
+---
+
+### 02 — Procedure-associated Billing
+
+| Procedure | Billing Amount | Billing Share |
+|:----------|---------------:|--------------:|
 | X-Ray | $1.05M | 31.39% |
 | CT Scan | $0.81M | 24.00% |
 | MRI Scan | $0.60M | 17.90% |
 | Ultrasound | $0.48M | 14.34% |
 | Blood Test | $0.41M | 12.36% |
 
-X-Ray-associated records contribute the largest share of billing.
+X-Ray-associated visit records represent the
+largest displayed billing contribution.
 
-The chart groups total visit billing by procedure; it should not be interpreted as standalone procedure fees.
+**Business Implication:** Investigate service volume,
+visit composition, and charge structures.
 
-### 3. Service-Type Composition by Diagnosis
+These amounts represent visit-level billing grouped
+by procedure, not standalone procedure fees.
 
-The displayed chart presents billing composition within each diagnosis:
+---
+
+### 03 — Diagnosis & Service-Type Analysis
 
 | Diagnosis | Emergency | Inpatient | Outpatient |
-|---|---:|---:|---:|
+|:----------|----------:|----------:|-----------:|
 | Hypertension | 22.26% | 23.83% | 53.92% |
 | Appendicitis | 21.66% | 22.21% | 56.13% |
 | Asthma | 29.71% | 29.62% | 40.66% |
 | Fracture | 29.62% | 28.54% | 41.84% |
 | Migraine | 27.51% | 27.17% | 45.32% |
 
-Outpatient services have the largest displayed billing share within each listed diagnosis.
+Outpatient services represent the largest
+displayed billing share within each listed diagnosis.
 
-These percentages describe billing composition, not patient counts or clinical outcomes. Rounded percentages may not sum to exactly 100%.
+**Business Implication:** Investigate service-level
+financial patterns and supporting visit volumes.
 
-### 4. Insurance and Patient Financial Exposure
+These percentages describe billing composition,
+not patient distribution or clinical outcomes.
 
-The dashboard displays approximately **$2.2M in insurance coverage** and **$1.1M in calculated out-of-pocket amounts**.
+---
 
-The underlying calculation should be validated against coverage rules, adjustments, and payment records before being used for financial reconciliation.
+### 04 — Insurance & Patient Financial Exposure
 
-## Core DAX Measures
+The dashboard displays approximately:
 
-The following measures are included in the template:
+- **$2.2M in insurance coverage**
+- **$1.1M in calculated out-of-pocket amounts**
 
-```dax
-Total Treatment Cost =
-SUM(Fact_visits[Treatment Cost])
+**Business Implication:** Reconcile billing amounts,
+insurance coverage, adjustments, and payment records
+before assessing outstanding patient balances.
 
-Total Medication Cost =
-SUM(Fact_visits[Medication Cost])
+---
 
-Total Insurance Coverage =
-SUM(Fact_visits[Insurance Coverage])
+## Strategic Business Recommendations
 
-Total Room Charge =
-SUM(Fact_visits[Room Charge])
+| Business Area | Recommended Action |
+|:--------------|:-------------------|
+| Financial Reporting | Separate billed and collected amounts |
+| Department Analysis | Introduce comparable per-visit metrics |
+| Insurance | Validate coverage and billing adjustments |
+| Room Charges | Verify admission and discharge records |
+| Service Operations | Evaluate visit volume and service composition |
+| Data Quality | Validate missing values and lookup relationships |
+| Management Reporting | Develop financial performance benchmarks |
 
-Total  Billing Amount =
-[Total Medication Cost] +
-[Total Treatment Cost] +
-[Total Room Charge]
+---
 
-Out Of Pocket =
-[Total  Billing Amount] - [Total Insurance Coverage]
+## Tools & Technologies
+
+| Technology | Application |
+|:-----------|:------------|
+| Microsoft Power BI | Interactive dashboard development |
+| Power Query | Data preparation and transformation |
+| DAX | Financial measures and calculated columns |
+| Data Modeling | Fact and dimension table organization |
+| CSV | Referenced source data format |
+
+---
+
+## Repository Structure
+
+```text
+Healthcare-Analysis-project-/
+│
+├── Healthcare Analysis project .pbit
+├── screenshort 1.jpeg
+└── README.md
 ```
 
-### Average Measures
+---
 
-```dax
-Avg Medication Cost =
-AVERAGE(Fact_visits[Medication Cost])
+## Download Project
 
-Avg Treatment Cost =
-AVERAGE(Fact_visits[Treatment Cost])
+<div align="center">
 
-Avg Insurance Coverage =
-AVERAGE(Fact_visits[Insurance Coverage])
+[![Download Power BI Template](https://img.shields.io/badge/Download_Power_BI_Template-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](./Healthcare%20Analysis%20project%20.pbit)
 
-Avg Room Charge =
-AVERAGE(Fact_visits[Room Charge])
+[![View Repository](https://img.shields.io/badge/View_GitHub_Repository-181717?style=for-the-badge&logo=github)](https://github.com/junaed-bogdadi/Healthcare-Analysis-project-)
 
-Avg Billing Amount =
-AVERAGE(Fact_visits[Billing Amount])
+</div>
 
-Avg Out of Pocket =
-AVERAGE(Fact_visits[Out Of Pocket])
-```
-
-`AVERAGE()` excludes blank values. Consequently, different measures may use different record counts.
-
-### Procedure Billing Share
-
-```dax
-%Procedure =
-DIVIDE(
-    [Total  Billing Amount],
-    CALCULATE(
-        [Total  Billing Amount],
-        ALL('procedures Table'[Procedure])
-    )
-)
-```
-
-### Department Billing Share
-
-```dax
-% Department =
-DIVIDE(
-    [Total  Billing Amount],
-    CALCULATE(
-        [Total  Billing Amount],
-        ALL('department Table'[Department])
-    )
-)
-```
-
-## Calculated Columns
-
-### Length of Stay
-
-```dax
-Length of stay =
-DATEDIFF(
-    Fact_visits[Admitted Date],
-    Fact_visits[Discharge Date],
-    DAY
-)
-```
-
-### Room Charge
-
-```dax
-Room Charge =
-Fact_visits[Length of stay] *
-Fact_visits[Room Charges(daily rate)]
-```
-
-### Out-of-Pocket Amount
-
-```dax
-Out Of Pocket =
-Fact_visits[Billing Amount] -
-Fact_visits[Insurance Coverage]
-```
-
-Length-of-stay calculations require valid admission and discharge dates. Same-day stays return zero days under the current formula.
-
-## Analysis Workflow
-
-1. Import visit and lookup CSV files through Power Query.
-2. Promote headers and assign field data types.
-3. Generate a date table from the visit-date range.
-4. Calculate length of stay, room charges, and billing-related fields.
-5. Create financial totals, averages, and contribution measures.
-6. Build department, procedure, diagnosis, and location visuals.
-7. Add filters for department, diagnosis, procedure, year, and month.
-
-## Business Recommendations
-
-- Examine visit volume and service mix alongside department billing.
-- Review the drivers of higher billing in X-Ray-associated records.
-- Validate insurance coverage and out-of-pocket calculations.
-- Compare inpatient room charges with complete admission records.
-- Extend reporting to payment status and collected amounts.
-- Add visit counts and comparable per-visit metrics before evaluating operational performance.
-
-These recommendations are proposed analytical actions. Their operational or financial impact has not been measured.
-
-## Repository Contents
-
-| File | Description |
-|---|---|
-| `Healthcare Analysis project .pbit` | Power BI report template |
-| `screenshort 1.jpeg` | Healthcare financial dashboard screenshot |
-| `README.md` | Project documentation |
+---
 
 ## How to Open the Project
 
-1. Download or clone this repository.
-2. Open `Healthcare Analysis project .pbit` in Power BI Desktop.
-3. Obtain the compatible source CSV files:
-   - `cities.csv`
-   - `department.csv`
-   - `diagnose.csv`
-   - `insurance.csv`
-   - `patients.csv`
-   - `procedures.csv`
-   - `providers.csv`
-   - `visits.csv`
-4. Update the folder paths and file-selection steps in Power Query.
-5. Apply changes and refresh the report.
+1. Download the Power BI template.
+2. Open the `.pbit` file using Power BI Desktop.
+3. Obtain compatible source CSV files:
 
-> The template references a folder on the author's local computer. Source CSV files are not included in this repository.
+   - cities.csv
+   - department.csv
+   - diagnose.csv
+   - insurance.csv
+   - patients.csv
+   - procedures.csv
+   - providers.csv
+   - visits.csv
 
-## Limitations and Future Improvements
+4. Open Power Query Editor.
+5. Update the source folder paths.
+6. Validate source schemas and relationships.
+7. Apply the changes and refresh the report.
+8. Explore the available dashboard filters.
 
-- Document the dataset source, reporting period, and visit-level definition.
-- Parameterise source folder paths.
-- Validate relationships and lookup-key uniqueness.
-- Check missing or invalid admission and discharge dates.
-- Confirm the billing treatment of same-day stays.
-- Validate insurance coverage against calculated billing.
-- Clarify the denominator of each average metric.
-- Rename the diagnosis chart to “Billing Share by Service Type within Diagnosis.”
-- Remove technical labels such as “Blank Measure” from visible chart titles.
-- Verify geographic categories and map locations.
-- Add a screenshot documenting the second report page.
-- Distinguish billed amounts, payments received, and outstanding balances.
-- Include visit counts, length-of-stay trends, and satisfaction analysis.
+> **Important:** Source CSV files are not included
+> in this repository. Compatible source data is
+> required to refresh the template.
 
-## Author
+---
 
-**Junaed Bogdadi**
+## Analytical Limitations
 
-[GitHub Profile](https://github.com/junaed-bogdadi)
+- The source reporting period is not documented.
+- Financial values are rounded dashboard figures.
+- Billing does not establish collected revenue or profit.
+- Source calculations have not been independently reproduced.
+- Average measures may use different record counts.
+- Geographic categories require validation.
+- Data relationships and lookup-key uniqueness
+  require further verification.
+- The published screenshot documents only one report page.
+
+---
+
+## Future Enhancements
+
+- Patient visit volume analysis
+- Average length-of-stay monitoring
+- Insurance claim reconciliation
+- Billing versus payment analysis
+- Outstanding balance reporting
+- Patient satisfaction analytics
+- Department-level financial benchmarking
+- Automated data quality validation
+- Parameterized source connections
+- Enhanced dashboard accessibility and readability
+
+---
+
+## Data Privacy & Responsible Use
+
+This project is presented as an analytics portfolio
+and educational reporting exercise.
+
+Any future publication of source healthcare data
+should use appropriately authorized, anonymized data.
+
+The dashboard is not intended for clinical decisions,
+diagnosis, treatment recommendations, or patient-level
+financial determinations.
+
+---
+
+## About the Author
+
+<div align="center">
+
+### Junaed Bogdadi
+
+**Data Analytics & Business Intelligence Portfolio**
+
+Power BI · DAX · Healthcare Analytics · Data Visualization
+
+[![GitHub Profile](https://img.shields.io/badge/GitHub-Junaed_Bogdadi-181717?style=for-the-badge&logo=github)](https://github.com/junaed-bogdadi)
+
+---
+
+**Transforming Healthcare Data into Meaningful Financial Intelligence**
+
+</div>
